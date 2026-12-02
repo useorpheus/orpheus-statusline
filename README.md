@@ -20,6 +20,23 @@ npx -y https://useorpheus.com/dl/statusline/orpheus-statusline.tgz install
 
 It adds one `statusLine` entry to `~/.claude/settings.json` and saves a backup of that file first. If you already have a status line, the install does not replace it: run the command again with `--replace`. For color, add `--color` (a percent turns yellow from 80% and red from 95%).
 
+## Install as a Claude Code plugin
+
+Inside Claude Code:
+
+```
+/plugin install orpheus-statusline --marketplace useorpheus/orpheus-statusline
+```
+
+On an older Claude Code, use two steps:
+
+```
+/plugin marketplace add useorpheus/orpheus-statusline
+/plugin install orpheus-statusline@useorpheus
+```
+
+Then run `/orpheus-statusline:install` (add `--color` for color). `/orpheus-statusline:uninstall` puts your old line back.
+
 ## Remove
 
 ```
