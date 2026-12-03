@@ -1,16 +1,26 @@
 {
   "name": "useorpheus",
-  "owner": { "name": "Orpheus", "email": "support@useorpheus.com" },
-  "metadata": { "description": "Free Claude Code plugins from Orpheus (useorpheus.com)." },
+  "owner": {
+    "name": "Orpheus",
+    "email": "support@useorpheus.com"
+  },
+  "metadata": {
+    "description": "Free Claude Code plugins from Orpheus (useorpheus.com)."
+  },
   "plugins": [
     {
       "name": "orpheus-statusline",
       "source": "./",
-      "description": "Free status line: 5-hour and weekly Claude usage, reset times, model and folder. Local only, sends nothing.",
-      "version": "0.2.0",
+      "description": "Free status line and mod: 5-hour and weekly Claude usage, reset times, model and folder. Local only, sends nothing.",
+      "version": "0.3.0",
       "homepage": "https://useorpheus.com/statusline?utm_source=github&utm_medium=plugin&utm_campaign=statusline",
       "license": "MIT",
-      "keywords": ["statusline", "usage", "limits"]
+      "keywords": [
+        "statusline",
+        "usage",
+        "limits",
+        "mod"
+      ]
     }
   ]
 }

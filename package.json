@@ -1,9 +1,20 @@
 {
   "name": "orpheus-statusline",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Free Claude Code status line: 5-hour and weekly usage and reset times, model and folder. Plain text, local only, sends nothing.",
   "license": "MIT",
-  "bin": { "orpheus-statusline": "bin/orpheus-statusline.js" },
-  "files": ["bin", "README.md", "LICENSE"],
-  "engines": { "node": ">=18" }
+  "bin": {
+    "orpheus-statusline": "bin/orpheus-statusline.js"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
 }

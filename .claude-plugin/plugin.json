@@ -1,10 +1,19 @@
 {
   "name": "orpheus-statusline",
-  "version": "0.2.0",
-  "description": "Free status line for Claude Code: 5-hour and weekly usage, reset times, model and folder. Local only, sends nothing.",
-  "author": { "name": "Orpheus", "url": "https://useorpheus.com" },
+  "version": "0.3.0",
+  "description": "Free Claude Code status line and mod: 5-hour and weekly usage and reset times, model and folder. Local only, sends nothing.",
+  "author": {
+    "name": "Orpheus",
+    "url": "https://useorpheus.com"
+  },
   "homepage": "https://useorpheus.com/statusline?utm_source=github&utm_medium=plugin&utm_campaign=statusline",
   "repository": "https://github.com/useorpheus/orpheus-statusline",
   "license": "MIT",
-  "keywords": ["statusline", "usage", "limits"]
+  "keywords": [
+    "statusline",
+    "usage",
+    "limits",
+    "mod"
+  ],
+  "types": "./types/index.d.ts"
 }

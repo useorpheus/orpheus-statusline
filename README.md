@@ -37,6 +37,23 @@ On an older Claude Code, use two steps:
 
 Then run `/orpheus-statusline:install` (add `--color` for color). `/orpheus-statusline:uninstall` puts your old line back.
 
+## The mod (Claude Code 2.1.287 and newer)
+
+The plugin also holds a Claude Code mod, `hooks/register.tsx`. It loads with the plugin, with no install step and no settings change, and keeps your usage in the status-line row under the prompt:
+
+```
+week ━━━━━━── 75% resets Sat 2:00am
+```
+
+- A small meter and the percent for each window: `5h` and `week`. The percent turns yellow from 80% and red from 95%.
+- In a narrow pane it drops the word "resets", then the meters, then the times.
+- If you have a status-line command, the mod adds its row under that line. If your line already shows usage (for example the `orpheus-statusline` command above), the mod adds nothing.
+- `/orpheus-usage` prints both windows with the day and time each one resets.
+
+It reads the same figures Claude Code gives a status line, through the mod API (`$.session.usage()` and the `session.measure` event). It makes no network request, writes no file and runs no process. On an older Claude Code the mod does not load, and the status-line command above works as before.
+
+Run many Claude accounts and agents from one board: [useorpheus.com](https://useorpheus.com/?utm_source=claude-mod&utm_medium=plugin&utm_campaign=statusline)
+
 ## Remove
 
 ```
@@ -69,6 +86,14 @@ Claude Code sends usage numbers for a Claude Pro or Max login, after the first r
 This line shows the account that the current Claude Code session uses. [Orpheus](https://useorpheus.com/?utm_source=github&utm_medium=readme&utm_campaign=statusline) shows every account side by side, with the agents on each.
 
 More: https://useorpheus.com/statusline
+
+## Tests
+
+```
+npm test                    # node tests of the line logic
+claude plugin test .        # the mod's render tests
+claude plugin validate .
+```
 
 ## License
 

@@ -7,7 +7,7 @@
 //   uninstall [--dir D]; preview.
 const fs = require('fs'), path = require('path'), os = require('os');
 
-const VERSION = '0.2.0';   // the same as statusline/package.json (a test checks it)
+const VERSION = '0.3.0';   // the same as package.json (test/usage-line.test.mjs checks it)
 const SCRIPT_NAME = 'orpheus-statusline.js';
 const STATE_NAME = 'orpheus-statusline.state.json';
 const NPX = 'npx -y https://useorpheus.com/dl/statusline/orpheus-statusline.tgz';
