@@ -24,7 +24,7 @@ Needs Node.js 18 or newer and tmux, on macOS or Linux. Your agents must run insi
 
 ## What it sends, and what it never sends
 
-- **The plugin** sends nothing itself. Each command runs one connector command through `npx` from `https://useorpheus.com/dl/connector/latest/...` ([scripts/connector.mjs](scripts/connector.mjs)) and edits no file.
+- **The plugin** sends nothing itself. Each command runs one connector command through `npx` from the connector package bundled in this plugin (`vendor/`, MIT), after a SHA-256 check of that file ([scripts/connector.mjs](scripts/connector.mjs)). It downloads no code and edits no file. A pinned plugin commit pins the connector code too.
 - **The connector sends** to Orpheus: the names and state of your Claude Code, Codex and OpenCode sessions in tmux, the output of a session you open on the board, and usage readings if your policy file allows them. It opens one outbound connection and listens on no port.
 - **Never:** your SSH keys, your passwords, plain shell sessions or any session your policy file hides. The protocol has no command that runs a program or reads a file on your computer.
 
