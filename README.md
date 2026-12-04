@@ -52,7 +52,7 @@ week ━━━━━━── 75% resets Sat 2:00am
 
 It reads the same figures Claude Code gives a status line, through the mod API (`$.session.usage()` and the `session.measure` event). It makes no network request, writes no file and runs no process. On an older Claude Code the mod does not load, and the status-line command above works as before.
 
-Run many Claude accounts and agents from one board: [useorpheus.com](https://useorpheus.com/?utm_source=claude-mod&utm_medium=plugin&utm_campaign=statusline)
+Run many Claude accounts and agents from one board: [useorpheus.com](https://useorpheus.com/?utm_source=github&utm_medium=readme&utm_campaign=orph_devdist_v1&utm_content=mod)
 
 ## Remove
 
@@ -75,17 +75,37 @@ It removes the entry. If you had a status line before, it puts that one back.
 
 The line fits 80 columns. In a narrower pane it gets shorter: it drops the folder first, then the model.
 
-## What it reads
+## What it reads, what it sends
 
-The data that Claude Code gives a status line each time the line updates: the usage percents, the reset times, the model and the folder. It never opens your prompts, code, transcripts or tokens. The whole script is one file: [bin/orpheus-statusline.js](bin/orpheus-statusline.js).
+- **Reads:** the data that Claude Code gives a status line each time the line updates: the usage percents, the reset times, the model and the folder.
+- **Sends:** nothing. The script has no network code. It needs no account and no sign-in.
+- **Never opens:** your prompts, code, transcripts or tokens.
+- **Writes:** only at install and remove: one `statusLine` entry in `~/.claude/settings.json`, with a backup of that file first.
+
+The whole script is one file: [bin/orpheus-statusline.js](bin/orpheus-statusline.js). The install command downloads it from useorpheus.com one time.
 
 Claude Code sends usage numbers for a Claude Pro or Max login, after the first reply in a session. With an API key there is no 5-hour or weekly limit to show.
 
 ## More than one Claude account?
 
-This line shows the account that the current Claude Code session uses. [Orpheus](https://useorpheus.com/?utm_source=github&utm_medium=readme&utm_campaign=statusline) shows every account side by side, with the agents on each.
+This line shows the account that the current Claude Code session uses. [Orpheus](https://useorpheus.com/?utm_source=github&utm_medium=readme&utm_campaign=orph_devdist_v1) shows every account on one board, with the agents on each, and moves an idle agent to the account with the most room.
 
-More: https://useorpheus.com/statusline
+![The Orpheus board with sample data: three Claude accounts, each with its weekly and 5-hour use and its agents](docs/orpheus-board.png)
+
+*Sample data. Nothing here is a real account.*
+
+### Connect a computer from Claude Code: the `orpheus` plugin
+
+This marketplace also holds the `orpheus` plugin. It connects this computer to Orpheus with one command, with no token to paste:
+
+```
+/plugin install orpheus --marketplace useorpheus/orpheus-statusline
+/orpheus:connect
+```
+
+`/orpheus:connect` runs the Orpheus connector. It prints a link and a code; you open the link, sign in or make an account, and click Connect computer. `/orpheus:status` shows the state and `/orpheus:disconnect` stops the connector and deletes this computer's key. Unlike the status line, the plugin needs an Orpheus account, and the connector sends the names, state and output of your Claude Code sessions in tmux to Orpheus: [what it sends and never sends](https://useorpheus.com/claude-code-plugin?utm_source=github&utm_medium=readme&utm_campaign=orph_devdist_v1&utm_content=plugin#privacy). Source: [plugins/orpheus](plugins/orpheus).
+
+More: [useorpheus.com/statusline](https://useorpheus.com/statusline?utm_source=github&utm_medium=readme&utm_campaign=orph_devdist_v1) and [useorpheus.com/claude-code-plugin](https://useorpheus.com/claude-code-plugin?utm_source=github&utm_medium=readme&utm_campaign=orph_devdist_v1)
 
 ## Tests
 

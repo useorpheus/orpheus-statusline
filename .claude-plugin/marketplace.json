@@ -13,13 +13,28 @@
       "source": "./",
       "description": "Free status line and mod: 5-hour and weekly Claude usage, reset times, model and folder. Local only, sends nothing.",
       "version": "0.3.0",
-      "homepage": "https://useorpheus.com/statusline?utm_source=github&utm_medium=plugin&utm_campaign=statusline",
+      "homepage": "https://useorpheus.com/statusline?utm_source=github&utm_medium=plugin&utm_campaign=orph_devdist_v1",
       "license": "MIT",
       "keywords": [
         "statusline",
         "usage",
         "limits",
         "mod"
+      ]
+    },
+    {
+      "name": "orpheus",
+      "source": "./plugins/orpheus",
+      "description": "Connect this computer to Orpheus with one command: /orpheus:connect gives you a link to approve, then your Claude Code sessions show on your Orpheus board. No token to paste.",
+      "version": "0.1.0",
+      "homepage": "https://useorpheus.com/claude-code-plugin?utm_source=github&utm_medium=plugin&utm_campaign=orph_devdist_v1",
+      "license": "MIT",
+      "keywords": [
+        "orpheus",
+        "connect",
+        "agents",
+        "tmux",
+        "usage"
       ]
     }
   ]

@@ -1,0 +1,27 @@
+{
+  "name": "orpheus",
+  "displayName": "Orpheus: connect this computer",
+  "version": "0.1.0",
+  "description": "Connect this computer to Orpheus with one command: /orpheus:connect prints a link and a code, you approve it in the browser, and your Claude Code sessions show on your Orpheus board. No token to paste.",
+  "author": {
+    "name": "Orpheus",
+    "email": "support@useorpheus.com",
+    "url": "https://useorpheus.com"
+  },
+  "homepage": "https://useorpheus.com/claude-code-plugin?utm_source=github&utm_medium=plugin&utm_campaign=orph_devdist_v1",
+  "repository": "https://github.com/useorpheus/orpheus-statusline",
+  "license": "MIT",
+  "keywords": [
+    "orpheus",
+    "connect",
+    "agents",
+    "tmux",
+    "usage",
+    "limits"
+  ],
+  "network": {
+    "hosts": [
+      "useorpheus.com"
+    ]
+  }
+}
