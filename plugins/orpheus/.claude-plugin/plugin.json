@@ -1,8 +1,8 @@
 {
   "name": "orpheus",
   "displayName": "Orpheus: connect this computer",
-  "version": "0.1.0",
-  "description": "Connect this computer to Orpheus with one command: /orpheus:connect prints a link and a code, you approve it in the browser, and your Claude Code sessions show on your Orpheus board. No token to paste.",
+  "version": "0.2.0",
+  "description": "Connect this computer to Orpheus with one command: /orpheus:connect gives you a link to approve, then your Claude Code sessions show on your Orpheus board. The same install adds the Orpheus hooks (questions reach your phone, long-term memory at session start) and MCP tools. No token to paste.",
   "author": {
     "name": "Orpheus",
     "email": "support@useorpheus.com",
@@ -17,7 +17,10 @@
     "agents",
     "tmux",
     "usage",
-    "limits"
+    "limits",
+    "mcp",
+    "hooks",
+    "memory"
   ],
   "network": {
     "hosts": [

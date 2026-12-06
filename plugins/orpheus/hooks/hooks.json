@@ -1,0 +1,14 @@
+{
+  "description": "Orpheus: a question Claude asks you also shows on your Orpheus board and phone; each new session gets the workspace's long-term memory. Both do nothing until /orpheus:connect.",
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "AskUserQuestion", "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs\" question-hook", "timeout": 10 }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "AskUserQuestion", "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs\" question-hook", "timeout": 10 }] }
+    ],
+    "SessionStart": [
+      { "matcher": "startup|resume|compact|clear", "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs\" memory-hook", "timeout": 10 }] }
+    ]
+  }
+}

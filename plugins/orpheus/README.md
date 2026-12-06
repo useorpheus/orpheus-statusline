@@ -1,10 +1,10 @@
 # orpheus: connect this computer to Orpheus from Claude Code
 
-A free Claude Code plugin. Run `/orpheus:connect`, approve one link in your browser, and the Claude Code sessions on this computer show on your [Orpheus](https://useorpheus.com/claude-code-plugin?utm_source=github&utm_medium=readme&utm_campaign=orph_devdist_v1&utm_content=plugin) board, with each Claude account's 5-hour and weekly use. No token to paste and no settings to edit.
+A free Claude Code plugin. Run `/orpheus:connect`, approve one link in your browser, and the Claude Code sessions on this computer show on your [Orpheus](https://useorpheus.com/claude-code-plugin?utm_source=github&utm_medium=readme&utm_campaign=orph_devdist_v1&utm_content=plugin) board, with each Claude account's 5-hour and weekly use. One install also adds the Orpheus hooks and MCP tools. No token to paste and no settings to edit.
 
 ## Install
 
-Inside Claude Code:
+One line, inside Claude Code:
 
 ```
 /plugin install orpheus --marketplace useorpheus/orpheus-statusline
@@ -21,6 +21,16 @@ On an older Claude Code: `/plugin marketplace add useorpheus/orpheus-statusline`
 | `/orpheus:disconnect` | Stops the connector, removes its background service and deletes this computer's key. |
 
 Needs Node.js 18 or newer and tmux, on macOS or Linux. Your agents must run inside tmux to show on the board.
+
+## Hooks and MCP tools (same install)
+
+| Part | What it does |
+|---|---|
+| Hook on `AskUserQuestion` | A question Claude asks you also shows on your Orpheus board and phone. Answer it there. |
+| Hook on `SessionStart` | Each new session (and each one after `/clear` or compaction) gets your workspace's long-term memory, when it is on. |
+| MCP server `orpheus` | Tools `memory_search`, `memory_get`, `memory_add`, `ask_member` (a question with 2 to 5 answers) and `get_ask`. They go through the connector on this computer, so there is no token. |
+
+Before you run `/orpheus:connect` they do nothing: the hooks exit at once and each tool says the computer is not connected. If you already ran `orpheus-connector hooks install`, the plugin's hooks step aside, so a question is never sent twice. No tool types into a terminal, runs a program or reads a file.
 
 ## What it sends, and what it never sends
 
